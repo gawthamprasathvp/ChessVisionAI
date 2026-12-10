@@ -1,0 +1,506 @@
+{
+  "dataset_dir": "D:\\Chess\\data\\kaggle-chess-positions",
+  "directories_found": {
+    "train": 6396
+  },
+  "has_official_test_split": false,
+  "total_images": 6396,
+  "valid_images": 6396,
+  "corrupt_images_count": 0,
+  "corrupt_images": [],
+  "valid_fens_count": 6396,
+  "invalid_fens_count": 0,
+  "invalid_fens": [],
+  "chess_rules_plausible_boards": 6396,
+  "chess_rules_implausible_boards": 0,
+  "resolutions": {
+    "400x400x3": 6396
+  },
+  "unique_image_hashes": 6396,
+  "duplicate_image_hash_groups": 0,
+  "duplicate_image_extra_copies": 0,
+  "unique_fens": 6396,
+  "duplicate_fen_groups": 0,
+  "duplicate_fen_extra_copies": 0,
+  "total_labeled_squares": 409344,
+  "pieces_per_board": {
+    "min": 5,
+    "max": 15,
+    "mean": 10.74
+  },
+  "class_distribution": [
+    {
+      "class_id": 0,
+      "class_name": "empty",
+      "count": 340671,
+      "percentage": 83.2236
+    },
+    {
+      "class_id": 1,
+      "class_name": "white_pawn",
+      "count": 6007,
+      "percentage": 1.4675
+    },
+    {
+      "class_id": 2,
+      "class_name": "white_knight",
+      "count": 6896,
+      "percentage": 1.6846
+    },
+    {
+      "class_id": 3,
+      "class_name": "white_bishop",
+      "count": 6705,
+      "percentage": 1.638
+    },
+    {
+      "class_id": 4,
+      "class_name": "white_rook",
+      "count": 6738,
+      "percentage": 1.646
+    },
+    {
+      "class_id": 5,
+      "class_name": "white_queen",
+      "count": 3444,
+      "percentage": 0.8413
+    },
+    {
+      "class_id": 6,
+      "class_name": "white_king",
+      "count": 6396,
+      "percentage": 1.5625
+    },
+    {
+      "class_id": 7,
+      "class_name": "black_pawn",
+      "count": 5944,
+      "percentage": 1.4521
+    },
+    {
+      "class_id": 8,
+      "class_name": "black_knight",
+      "count": 5716,
+      "percentage": 1.3964
+    },
+    {
+      "class_id": 9,
+      "class_name": "black_bishop",
+      "count": 5964,
+      "percentage": 1.457
+    },
+    {
+      "class_id": 10,
+      "class_name": "black_rook",
+      "count": 5580,
+      "percentage": 1.3632
+    },
+    {
+      "class_id": 11,
+      "class_name": "black_queen",
+      "count": 2887,
+      "percentage": 0.7053
+    },
+    {
+      "class_id": 12,
+      "class_name": "black_king",
+      "count": 6396,
+      "percentage": 1.5625
+    }
+  ],
+  "estimated_board_styles_count": 28,
+  "board_style_clusters": [
+    {
+      "style_cluster": 1,
+      "board_count": 272,
+      "light_square_rgb": [
+        236.0,
+        201.0,
+        161.0
+      ],
+      "dark_square_rgb": [
+        212.0,
+        163.0,
+        107.0
+      ]
+    },
+    {
+      "style_cluster": 9,
+      "board_count": 254,
+      "light_square_rgb": [
+        162.1,
+        162.1,
+        162.1
+      ],
+      "dark_square_rgb": [
+        171.1,
+        141.7,
+        111.9
+      ]
+    },
+    {
+      "style_cluster": 21,
+      "board_count": 249,
+      "light_square_rgb": [
+        220.6,
+        214.6,
+        183.3
+      ],
+      "dark_square_rgb": [
+        189.4,
+        166.5,
+        112.2
+      ]
+    },
+    {
+      "style_cluster": 23,
+      "board_count": 248,
+      "light_square_rgb": [
+        241.0,
+        215.0,
+        190.0
+      ],
+      "dark_square_rgb": [
+        187.0,
+        84.0,
+        69.0
+      ]
+    },
+    {
+      "style_cluster": 25,
+      "board_count": 245,
+      "light_square_rgb": [
+        219.9,
+        202.0,
+        189.9
+      ],
+      "dark_square_rgb": [
+        197.0,
+        171.2,
+        154.0
+      ]
+    },
+    {
+      "style_cluster": 17,
+      "board_count": 244,
+      "light_square_rgb": [
+        241.0,
+        217.0,
+        183.0
+      ],
+      "dark_square_rgb": [
+        183.0,
+        135.0,
+        99.0
+      ]
+    },
+    {
+      "style_cluster": 19,
+      "board_count": 240,
+      "light_square_rgb": [
+        221.6,
+        230.1,
+        232.0
+      ],
+      "dark_square_rgb": [
+        156.5,
+        162.6,
+        162.6
+      ]
+    },
+    {
+      "style_cluster": 26,
+      "board_count": 238,
+      "light_square_rgb": [
+        190.3,
+        159.7,
+        128.4
+      ],
+      "dark_square_rgb": [
+        119.5,
+        84.6,
+        62.3
+      ]
+    },
+    {
+      "style_cluster": 16,
+      "board_count": 236,
+      "light_square_rgb": [
+        253.0,
+        226.0,
+        179.0
+      ],
+      "dark_square_rgb": [
+        210.0,
+        139.0,
+        25.0
+      ]
+    },
+    {
+      "style_cluster": 20,
+      "board_count": 235,
+      "light_square_rgb": [
+        239.0,
+        239.0,
+        239.0
+      ],
+      "dark_square_rgb": [
+        135.0,
+        119.0,
+        182.0
+      ]
+    },
+    {
+      "style_cluster": 2,
+      "board_count": 233,
+      "light_square_rgb": [
+        209.0,
+        206.0,
+        199.0
+      ],
+      "dark_square_rgb": [
+        181.6,
+        180.6,
+        175.6
+      ]
+    },
+    {
+      "style_cluster": 13,
+      "board_count": 230,
+      "light_square_rgb": [
+        233.0,
+        194.0,
+        156.0
+      ],
+      "dark_square_rgb": [
+        121.4,
+        68.3,
+        41.5
+      ]
+    },
+    {
+      "style_cluster": 15,
+      "board_count": 230,
+      "light_square_rgb": [
+        234.0,
+        233.0,
+        212.0
+      ],
+      "dark_square_rgb": [
+        76.0,
+        113.0,
+        155.0
+      ]
+    },
+    {
+      "style_cluster": 8,
+      "board_count": 228,
+      "light_square_rgb": [
+        216.0,
+        224.0,
+        233.7
+      ],
+      "dark_square_rgb": [
+        121.7,
+        155.0,
+        178.0
+      ]
+    },
+    {
+      "style_cluster": 24,
+      "board_count": 227,
+      "light_square_rgb": [
+        238.0,
+        238.0,
+        212.0
+      ],
+      "dark_square_rgb": [
+        119.0,
+        149.0,
+        85.0
+      ]
+    },
+    {
+      "style_cluster": 14,
+      "board_count": 224,
+      "light_square_rgb": [
+        239.0,
+        239.0,
+        239.0
+      ],
+      "dark_square_rgb": [
+        196.0,
+        214.0,
+        226.0
+      ]
+    },
+    {
+      "style_cluster": 10,
+      "board_count": 223,
+      "light_square_rgb": [
+        112.0,
+        123.0,
+        141.0
+      ],
+      "dark_square_rgb": [
+        44.0,
+        47.0,
+        64.0
+      ]
+    },
+    {
+      "style_cluster": 5,
+      "board_count": 222,
+      "light_square_rgb": [
+        200.5,
+        168.4,
+        117.2
+      ],
+      "dark_square_rgb": [
+        132.4,
+        91.0,
+        56.0
+      ]
+    },
+    {
+      "style_cluster": 11,
+      "board_count": 221,
+      "light_square_rgb": [
+        243.0,
+        243.0,
+        243.0
+      ],
+      "dark_square_rgb": [
+        106.0,
+        155.0,
+        66.0
+      ]
+    },
+    {
+      "style_cluster": 12,
+      "board_count": 220,
+      "light_square_rgb": [
+        192.6,
+        147.0,
+        91.0
+      ],
+      "dark_square_rgb": [
+        113.7,
+        60.0,
+        43.6
+      ]
+    },
+    {
+      "style_cluster": 22,
+      "board_count": 220,
+      "light_square_rgb": [
+        198.0,
+        189.0,
+        170.1
+      ],
+      "dark_square_rgb": [
+        104.7,
+        100.4,
+        97.2
+      ]
+    },
+    {
+      "style_cluster": 3,
+      "board_count": 218,
+      "light_square_rgb": [
+        235.0,
+        234.0,
+        231.4
+      ],
+      "dark_square_rgb": [
+        50.0,
+        103.0,
+        77.0
+      ]
+    },
+    {
+      "style_cluster": 4,
+      "board_count": 213,
+      "light_square_rgb": [
+        222.1,
+        222.1,
+        222.1
+      ],
+      "dark_square_rgb": [
+        116.7,
+        116.5,
+        116.8
+      ]
+    },
+    {
+      "style_cluster": 6,
+      "board_count": 212,
+      "light_square_rgb": [
+        255.0,
+        255.0,
+        255.0
+      ],
+      "dark_square_rgb": [
+        252.0,
+        215.0,
+        222.0
+      ]
+    },
+    {
+      "style_cluster": 27,
+      "board_count": 205,
+      "light_square_rgb": [
+        220.0,
+        220.0,
+        220.0
+      ],
+      "dark_square_rgb": [
+        171.0,
+        171.0,
+        171.0
+      ]
+    },
+    {
+      "style_cluster": 18,
+      "board_count": 204,
+      "light_square_rgb": [
+        203.0,
+        203.0,
+        205.0
+      ],
+      "dark_square_rgb": [
+        106.9,
+        95.0,
+        94.0
+      ]
+    },
+    {
+      "style_cluster": 0,
+      "board_count": 203,
+      "light_square_rgb": [
+        178.0,
+        173.1,
+        168.9
+      ],
+      "dark_square_rgb": [
+        77.0,
+        75.1,
+        74.9
+      ]
+    },
+    {
+      "style_cluster": 7,
+      "board_count": 202,
+      "light_square_rgb": [
+        239.0,
+        203.8,
+        162.0
+      ],
+      "dark_square_rgb": [
+        193.6,
+        105.4,
+        57.4
+      ]
+    }
+  ]
+}

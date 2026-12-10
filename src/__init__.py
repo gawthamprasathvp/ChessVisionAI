@@ -1,0 +1,1 @@
+"""ChessVision AI core package."""

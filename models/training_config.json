@@ -1,0 +1,85 @@
+{
+  "seed": 42,
+  "epochs_configured": 15,
+  "epochs_trained": 2,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "dropout_rate": 0.3,
+  "training_duration_sec": 1736.0,
+  "hardware_and_versions": {
+    "device": "CPU",
+    "gpu_count": 0,
+    "gpu_names": [],
+    "cpu_count": 24,
+    "mixed_precision": false,
+    "tensorflow_version": "2.22.0",
+    "python_version": "3.14.6",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "dataset_splits": {
+    "train": 4283,
+    "val": 714,
+    "test": 714,
+    "unseen_style_test": 685
+  },
+  "class_distribution_analysis": {
+    "total_train_squares": 274112,
+    "min_piece_class_count": 1930,
+    "per_class": {
+      "empty": {
+        "count": 228063,
+        "fraction": 0.832007
+      },
+      "white_pawn": {
+        "count": 3995,
+        "fraction": 0.014574
+      },
+      "white_knight": {
+        "count": 4554,
+        "fraction": 0.016614
+      },
+      "white_bishop": {
+        "count": 4524,
+        "fraction": 0.016504
+      },
+      "white_rook": {
+        "count": 4599,
+        "fraction": 0.016778
+      },
+      "white_queen": {
+        "count": 2344,
+        "fraction": 0.008551
+      },
+      "white_king": {
+        "count": 4283,
+        "fraction": 0.015625
+      },
+      "black_pawn": {
+        "count": 4047,
+        "fraction": 0.014764
+      },
+      "black_knight": {
+        "count": 3796,
+        "fraction": 0.013848
+      },
+      "black_bishop": {
+        "count": 3986,
+        "fraction": 0.014542
+      },
+      "black_rook": {
+        "count": 3708,
+        "fraction": 0.013527
+      },
+      "black_queen": {
+        "count": 1930,
+        "fraction": 0.007041
+      },
+      "black_king": {
+        "count": 4283,
+        "fraction": 0.015625
+      }
+    },
+    "use_class_weights": false,
+    "reason": "Minimum piece class has 1,930 training squares; unweighted SparseCategoricalCrossentropy preserves calibrated probabilities."
+  }
+}

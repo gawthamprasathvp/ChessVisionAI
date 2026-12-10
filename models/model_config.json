@@ -1,0 +1,17 @@
+{
+  "model_name": "ChessVisionCNN",
+  "architecture_type": "custom_cnn_from_scratch",
+  "pretrained_weights": false,
+  "input_shape": [
+    64,
+    64,
+    3
+  ],
+  "num_classes": 13,
+  "total_params": 618861,
+  "trainable_params": 617453,
+  "optimizer": "Adam",
+  "initial_learning_rate": 0.001,
+  "loss": "sparse_categorical_crossentropy",
+  "dropout_rate": 0.3
+}

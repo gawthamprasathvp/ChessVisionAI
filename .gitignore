@@ -1,0 +1,22 @@
+# Python / testing artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Dataset & TFRecord caches (large / downloadable via Hugging Face)
+data/
+
+# Training checkpoints & TensorBoard logs
+logs/
+
+# Colab & bundle artifacts
+chessvision_colab_work/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db

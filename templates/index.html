@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChessVision AI — Board to FEN Recognition</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">♞</div>
+      <div>
+        <h1>ChessVision AI</h1>
+        <p class="subtitle">Custom 13-Class CNN Board-to-FEN Recognition</p>
+      </div>
+    </div>
+    <div id="healthBadge" class="health-badge loading">Checking model status...</div>
+  </header>
+
+  <main class="container">
+    <section class="panel controls-panel">
+      <div class="upload-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,image/bmp" hidden />
+        <div class="upload-icon">♟</div>
+        <p><strong>Drop a chessboard image</strong> or <button type="button" id="browseBtn" class="link-btn">browse file</button></p>
+        <p class="muted">Supports PNG, JPEG, WebP, BMP • 64-square single-batch CNN inference</p>
+      </div>
+
+      <div class="settings-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="autoAlignToggle" />
+          <span>Auto-detect &amp; align board region (for screenshots)</span>
+        </label>
+
+        <div class="slider-group">
+          <label for="confSlider">Confidence Threshold: <strong id="confVal">{{ "%.2f"|format(default_confidence) }}</strong></label>
+          <input type="range" id="confSlider" min="0.50" max="0.99" step="0.01" value="{{ default_confidence }}" />
+        </div>
+
+        <div class="slider-group">
+          <label for="marginSlider">Margin Threshold: <strong id="marginVal">{{ "%.2f"|format(default_margin) }}</strong></label>
+          <input type="range" id="marginSlider" min="0.05" max="0.80" step="0.01" value="{{ default_margin }}" />
+        </div>
+      </div>
+
+      <div class="samples-bar" id="samplesBar">
+        <span class="samples-label">Quick Sample Boards:</span>
+        <div id="samplesList" class="samples-list">
+          <span class="muted">Loading samples...</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+    <section class="workspace-grid">
+      <div class="panel card">
+        <div class="card-header">
+          <h2>Input Board Image</h2>
+          <span id="imageMeta" class="muted">No image loaded</span>
+        </div>
+        <div class="preview-box" id="previewBox">
+          <p class="muted">Upload a chessboard image or select a sample above.</p>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <div class="card-header">
+          <h2>Reconstructed Board</h2>
+          <span id="uncertainBadge" class="badge neutral">Waiting for input</span>
+        </div>
+        <div class="board-wrapper">
+          <div id="chessboard" class="chessboard" aria-label="Reconstructed chessboard"></div>
+        </div>
+        <p class="muted tip">Click any square to inspect top-3 probabilities or manually correct its piece.</p>
+      </div>
+    </section>
+
+    <section class="workspace-grid lower-grid">
+      <div class="panel card">
+        <div class="card-header">
+          <h2>FEN &amp; Position Analysis</h2>
+          <div class="btn-group">
+            <button type="button" id="copyFenBtn" class="btn secondary" disabled>Copy FEN</button>
+            <button type="button" id="downloadJsonBtn" class="btn secondary" disabled>Export JSON</button>
+          </div>
+        </div>
+
+        <div class="fen-box">
+          <label for="fenOutput">Piece-Placement FEN</label>
+          <input type="text" id="fenOutput" readonly placeholder="Run recognition to generate FEN..." />
+        </div>
+
+        <div id="gtCompare" class="gt-compare hidden"></div>
+
+        <div class="metrics-strip">
+          <div class="metric-tile">
+            <span class="metric-label">White Pieces</span>
+            <strong id="whiteCount">—</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Black Pieces</span>
+            <strong id="blackCount">—</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Mean Confidence</span>
+            <strong id="meanConf">—</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Inference Time</span>
+            <strong id="latencyMs">—</strong>
+          </div>
+        </div>
+
+        <div id="validationBox" class="validation-box muted">Chess-rule validation will appear here.</div>
+
+        <div class="external-links">
+          <a id="lichessLink" href="#" target="_blank" rel="noopener" class="btn primary disabled">Open in Lichess Editor</a>
+          <a id="chesscomLink" href="#" target="_blank" rel="noopener" class="btn secondary disabled">Analyze on Chess.com</a>
+        </div>
+      </div>
+
+      <div class="panel card">
+        <div class="card-header">
+          <h2>Square Inspector &amp; Manual Override</h2>
+          <span id="selectedSquareLabel" class="badge neutral">Select a square</span>
+        </div>
+        <div id="squareDetails" class="square-details">
+          <p class="muted">Click any square on the reconstructed board to inspect model confidence, margin, top-3 candidate classes, and apply manual corrections.</p>
+        </div>
+        <div id="piecePalette" class="piece-palette hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.CHESSVISION_CLASSES = {{ classes_meta | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

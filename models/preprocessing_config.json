@@ -1,0 +1,8 @@
+{
+  "square_size": 64,
+  "color_space": "RGB",
+  "resize_interpolation": "cv2.INTER_LINEAR (upscale) / cv2.INTER_AREA (downscale)",
+  "normalization": "divide_255",
+  "dtype": "float32",
+  "square_ordering": "a8_to_h1_row_major"
+}
