@@ -45,6 +45,7 @@ def _resolve_default_model_path() -> Optional[Path]:
 
 def _resolve_default_sample_dir() -> Optional[Path]:
     for candidate in (
+        PROJECT_ROOT / "samples",
         PROJECT_ROOT / "data" / "kaggle-chess-positions" / "test",
         PROJECT_ROOT / "data" / "kaggle-chess-positions" / "train",
     ):
@@ -57,6 +58,7 @@ def create_app(
     model_path: Optional[str | Path] = None,
     preproc_config_path: Optional[str | Path] = None,
     sample_dir: Optional[str | Path] = None,
+    eager_load: bool = False,
 ) -> Flask:
     """Create and configure the ChessVision AI Flask application."""
     app = Flask(
@@ -115,6 +117,7 @@ def create_app(
         )
 
     @app.get("/api/health")
+    @app.get("/healthz")
     def api_health():
         model_loaded = state["predictor"] is not None
         backend = state["predictor"].backend_type if model_loaded else None
@@ -294,10 +297,15 @@ def create_app(
             }
         )
 
+    if eager_load or os.environ.get("CHESSVISION_EAGER_LOAD", "").lower() in {"1", "true", "yes"}:
+        if resolved_model is not None and resolved_model.exists():
+            get_predictor()
+
     return app
 
 
 if __name__ == "__main__":
     flask_app = create_app()
     port = int(os.environ.get("PORT", "5000"))
-    flask_app.run(host="127.0.0.1", port=port, debug=False)
+    host = os.environ.get("HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
+    flask_app.run(host=host, port=port, debug=False)

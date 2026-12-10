@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: chessvision-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: CHESSVISION_MODEL_PATH
+        value: models/chessvision_model.tflite
+      - key: CHESSVISION_EAGER_LOAD
+        value: "1"

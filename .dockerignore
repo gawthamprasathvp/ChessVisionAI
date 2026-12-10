@@ -1,0 +1,15 @@
+.git/
+.gitignore
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+logs/
+tests/
+ml/
+reports/
+scripts/
+ChessVision_AI_Training.ipynb
+*.zip

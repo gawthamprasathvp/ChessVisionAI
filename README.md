@@ -100,5 +100,27 @@ Options:
 ### 5. Run Tests
 
 ```bash
-pytest -q
+pytest -v
 ```
+
+---
+
+## Hosting & Cloud Deployment
+
+This repository is ready to host out-of-the-box with bundled trained models (`models/`), curated sample boards (`samples/`), and a lean Docker container (`Dockerfile` using `ai-edge-litert` + `opencv-python-headless` + `gunicorn` for low ~100 MB RAM footprint).
+
+### Option A: Render (Free Tier Blueprint)
+1. Push/connect `https://github.com/gawthamprasathvp/ChessVisionAI` in [Render](https://render.com) → **New +** → **Blueprint** (auto-reads `render.yaml`) or **Web Service** (Docker runtime).
+2. Health check path is `/healthz`.
+
+### Option B: Hugging Face Spaces (Docker Space)
+1. Create a new Space on [Hugging Face Spaces](https://huggingface.co/spaces) with **Docker** SDK (`Blank` template).
+2. Push this repo or mirror it to the Space remote; the `Dockerfile` exposes port `7860` automatically.
+
+### Option C: Railway / Fly.io / Any Docker Host
+```bash
+docker build -t chessvision-ai .
+docker run -p 7860:7860 chessvision-ai
+```
+Then open `http://localhost:7860`.
+

@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+import threading
 import time
 from pathlib import Path
-from typing import Any, Dict, Mapping, Optional
+from typing import TYPE_CHECKING, Any, Dict, Mapping, Optional
 
 import cv2
 import numpy as np
-import tensorflow as tf
+
+if TYPE_CHECKING:
+    import tensorflow as tf
 
 from src.board_detector import detect_and_align_board
 from src.board_reconstructor import reconstruct_board
@@ -50,28 +53,48 @@ class ChessSquarePredictor:
                 self.preprocessing_config.update(json.load(f))
 
         self.backend_type: str
-        self._keras_model: Optional[tf.keras.Model] = None
+        self._tf: Any = None
+        self._keras_model: Optional[Any] = None
         self._saved_model_fn: Any = None
         self._tflite_interpreter: Any = None
         self._tflite_input_details: Any = None
         self._tflite_output_details: Any = None
+        self._tflite_lock = threading.Lock()
 
         self._load_model()
+
+    @staticmethod
+    def _create_tflite_interpreter(model_path: str) -> Any:
+        for mod_name in ("ai_edge_litert.interpreter", "tflite_runtime.interpreter"):
+            try:
+                mod = __import__(mod_name, fromlist=["Interpreter"])
+                return mod.Interpreter(model_path=model_path)
+            except ImportError:
+                continue
+        import tensorflow as tf
+
+        return tf.lite.Interpreter(model_path=model_path)
 
     def _load_model(self) -> None:
         suffix = self.model_path.suffix.lower()
         if self.model_path.is_dir():
+            import tensorflow as tf
+
+            self._tf = tf
             loaded = tf.saved_model.load(str(self.model_path))
             self._saved_model_fn = loaded.signatures["serving_default"]
             self.backend_type = "saved_model"
         elif suffix == ".tflite":
-            interpreter = tf.lite.Interpreter(model_path=str(self.model_path))
+            interpreter = self._create_tflite_interpreter(str(self.model_path))
             interpreter.allocate_tensors()
             self._tflite_interpreter = interpreter
             self._tflite_input_details = interpreter.get_input_details()
             self._tflite_output_details = interpreter.get_output_details()
             self.backend_type = "tflite"
         elif suffix in {".keras", ".h5"}:
+            import tensorflow as tf
+
+            self._tf = tf
             self._keras_model = tf.keras.models.load_model(str(self.model_path), compile=False)
             self.backend_type = "keras"
         else:
@@ -94,22 +117,25 @@ class ChessSquarePredictor:
             assert self._keras_model is not None
             probs = self._keras_model(batch, training=False).numpy()
         elif self.backend_type == "saved_model":
-            outputs = self._saved_model_fn(tf.constant(batch, dtype=tf.float32))
+            outputs = self._saved_model_fn(self._tf.constant(batch, dtype=self._tf.float32))
             first_key = next(iter(outputs.keys()))
             probs = outputs[first_key].numpy()
         elif self.backend_type == "tflite":
-            inp_idx = self._tflite_input_details[0]["index"]
-            out_idx = self._tflite_output_details[0]["index"]
-            target_shape = list(batch.shape)
-            current_shape = list(self._tflite_input_details[0]["shape"])
-            if current_shape != target_shape:
-                self._tflite_interpreter.resize_tensor_input(inp_idx, target_shape)
-                self._tflite_interpreter.allocate_tensors()
-                self._tflite_input_details = self._tflite_interpreter.get_input_details()
-                self._tflite_output_details = self._tflite_interpreter.get_output_details()
-            self._tflite_interpreter.set_tensor(inp_idx, batch.astype(np.float32))
-            self._tflite_interpreter.invoke()
-            probs = self._tflite_interpreter.get_tensor(out_idx)
+            with self._tflite_lock:
+                inp_idx = self._tflite_input_details[0]["index"]
+                out_idx = self._tflite_output_details[0]["index"]
+                target_shape = list(batch.shape)
+                current_shape = list(self._tflite_input_details[0]["shape"])
+                if current_shape != target_shape:
+                    self._tflite_interpreter.resize_tensor_input(inp_idx, target_shape)
+                    self._tflite_interpreter.allocate_tensors()
+                    self._tflite_input_details = self._tflite_interpreter.get_input_details()
+                    self._tflite_output_details = self._tflite_interpreter.get_output_details()
+                    inp_idx = self._tflite_input_details[0]["index"]
+                    out_idx = self._tflite_output_details[0]["index"]
+                self._tflite_interpreter.set_tensor(inp_idx, batch.astype(np.float32))
+                self._tflite_interpreter.invoke()
+                probs = self._tflite_interpreter.get_tensor(out_idx).copy()
         else:
             raise RuntimeError(f"Unknown backend type: {self.backend_type}")
 

@@ -95,10 +95,13 @@ def test_flask_app_endpoints(mini_keras_and_samples):
     assert r_idx.status_code == 200
     assert b"ChessVision AI" in r_idx.data
 
-    # Health
+    # Health & /healthz alias
     r_health = client.get("/api/health")
     assert r_health.status_code == 200
     assert r_health.get_json()["model_available"] is True
+    r_healthz = client.get("/healthz")
+    assert r_healthz.status_code == 200
+    assert r_healthz.get_json()["status"] == "ok"
 
     # Samples listing & fetch
     r_samples = client.get("/api/samples")
